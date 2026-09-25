@@ -1,21 +1,20 @@
 import { resolve } from "node:path";
 import stylistic from "@stylistic/eslint-plugin";
-import parserTs from "@typescript-eslint/parser";
-import tsPlugin from "@typescript-eslint/eslint-plugin";
+import tslint from "typescript-eslint";
 import importPlugin from "eslint-plugin-import-x";
-import { includeIgnoreFile } from "eslint/config";
+import { defineConfig, includeIgnoreFile } from "eslint/config";
 
-export default [
+export default defineConfig([
   includeIgnoreFile(resolve(".gitignore")),
   {
     files: ["**/*.js", "**/*.mjs", "**/*.ts"],
     plugins: {
       "@stylistic": stylistic,
-      "@typescript-eslint": tsPlugin,
+      "@typescript-eslint": tslint.plugin,
       "import": importPlugin
     },
     languageOptions: {
-      parser: parserTs
+      parser: tslint.parser
     },
     rules: {
       "no-console": ["error", { allow: ["info", "warn"] }],
@@ -58,4 +57,4 @@ export default [
       "@typescript-eslint/consistent-type-imports": "error"
     }
   }
-];
+]);
