@@ -1,5 +1,5 @@
 import { load } from "cheerio";
-import { AnimeStatuses, AnimeTypes, animeav1CDN, animeav1URL, callAnimeA1, getSvelteData } from "../helpers";
+import { AnimeStatuses, AnimeTypes, animeav1CDN, animeav1URL, callAnimeAV1, getSvelteData } from "../helpers";
 import type { AnimeGenre, AnimeInfoData, AnimeStatus, AnimeType } from "../../types";
 
 /** * Obtiene la información de un anime por su slug
@@ -12,7 +12,7 @@ export const getAnimeInfo = async (
 ): Promise<AnimeInfoData | null> => {
   if (!slug || (typeof slug) !== "string") throw new Error("Slug no válido o no proporcionado");
   try {
-    const html = await callAnimeA1(`/media/${slug}`);
+    const html = await callAnimeAV1(`/media/${slug}`);
     if (!html) return null;
 
     const $ = load(html);

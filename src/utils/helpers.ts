@@ -5,8 +5,11 @@ import type { SvelteMedia } from "../types";
 export const animeav1URL = "https://animeav1.com";
 export const animeav1CDN = "https://cdn.animeav1.com";
 
-export const callAnimeA1 = async (path: string = "", options?: FetchOptions<any>): Promise<string | null> => {
-  return $fetch<string>(`${animeav1URL}${path}`, options).catch(() => null);
+export const callAnimeAV1 = async (path: string = "", options?: FetchOptions<any>): Promise<string | null> => {
+  return $fetch<string>(path, {
+    baseURL: animeav1URL,
+    ...options
+  }).catch(() => null);
 };
 
 const getEnum = (array: readonly string[]) => {

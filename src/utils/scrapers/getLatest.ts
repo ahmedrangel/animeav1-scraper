@@ -1,5 +1,5 @@
 import { load } from "cheerio";
-import { animeav1URL, callAnimeA1 } from "../helpers";
+import { animeav1URL, callAnimeAV1 } from "../helpers";
 import type { ChapterData } from "../../types";
 
 /** * Obtiene los últimos episodios lanzados.
@@ -8,7 +8,7 @@ import type { ChapterData } from "../../types";
  */
 export const getLatest = async (): Promise<ChapterData[]> => {
   try {
-    const chaptersData = await callAnimeA1();
+    const chaptersData = await callAnimeAV1();
     if (!chaptersData) return [];
     const $ = load(chaptersData);
 

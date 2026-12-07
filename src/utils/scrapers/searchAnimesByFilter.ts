@@ -1,4 +1,4 @@
-import { AnimeGenreEnum, AnimeStatusEnum, AnimeTypeEnum, FilterOrderEnum, callAnimeA1 } from "../helpers";
+import { AnimeGenreEnum, AnimeStatusEnum, AnimeTypeEnum, FilterOrderEnum, callAnimeAV1 } from "../helpers";
 import type { AnimeGenre, AnimeType, FilterOptions, FilterOrderType, SearchAnimeResults } from "../../types";
 import { executeSearch } from "./executeSearch";
 
@@ -30,7 +30,7 @@ export const searchAnimesByFilter = async (options?: FilterOptions): Promise<Sea
 
     const order = options?.order ? FilterOrderEnum[options.order as unknown as keyof typeof FilterOrderEnum] : "default";
 
-    const filterData = await callAnimeA1("/catalogo", {
+    const filterData = await callAnimeAV1("/catalogo", {
       query: {
         ...genres && Array.isArray(genres) ? { genre: genres } : {},
         ...statuses && Array.isArray(statuses) ? { status: statuses } : {},

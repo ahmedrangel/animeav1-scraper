@@ -1,6 +1,6 @@
 import { load } from "cheerio";
 import type { EpisodeInfoData, EpisodeServersData } from "../../types";
-import { callAnimeA1, getSvelteData } from "../helpers";
+import { callAnimeAV1, getSvelteData } from "../helpers";
 
 /** * Obtiene los enlaces de streaming y descarga de un episodio de anime
  * @param {string} slug - El slug del anime o del episodio
@@ -12,7 +12,7 @@ export const getEpisode = async (slug: string, episode: number): Promise<Episode
   if (!slug || (typeof slug) !== "string") throw new Error("Slug no válido o no proporcionado");
   if (!episode || (typeof episode) !== "number") throw new Error("Número de episodio no válido o no proporcionado");
   try {
-    const data = await callAnimeA1(`/media/${slug}/${episode}`).catch(() => null);
+    const data = await callAnimeAV1(`/media/${slug}/${episode}`).catch(() => null);
     if (!data) return null;
     const $ = load(data);
 
