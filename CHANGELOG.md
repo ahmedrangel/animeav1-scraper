@@ -1,6 +1,27 @@
 # Changelog
 
 
+## v0.4.3
+
+[compare changes](https://github.com/ahmedrangel/animeav1-scraper/compare/v0.4.2...v0.4.3)
+
+### 🚀 Enhancements
+
+- **anime-info:** Add anime id and episode thumbnails ([2e0cfba](https://github.com/ahmedrangel/animeav1-scraper/commit/2e0cfba))
+
+### 💅 Refactors
+
+- Rename AnimeAV1 fetch helper ([5744069](https://github.com/ahmedrangel/animeav1-scraper/commit/5744069))
+
+### 🏡 Chore
+
+- **eslint:** Wrap config with defineConfig ([757da4d](https://github.com/ahmedrangel/animeav1-scraper/commit/757da4d))
+- Update tooling and lint configuration ([63ed47a](https://github.com/ahmedrangel/animeav1-scraper/commit/63ed47a))
+
+### ❤️ Contributors
+
+- Ahmed Rangel ([@ahmedrangel](https://github.com/ahmedrangel))
+
 ## v0.4.2
 
 [compare changes](https://github.com/ahmedrangel/animeav1-scraper/compare/v0.4.0...v0.4.2)
