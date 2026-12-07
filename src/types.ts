@@ -36,7 +36,9 @@ export interface SearchAnimeResults {
 }
 
 export interface AnimeInfoData {
-/** Titulo del animé */
+  /** ID interno del animé */
+  id: number;
+  /** Titulo del animé */
   title: string;
   /** Slug del animé */
   slug: string;
@@ -101,6 +103,8 @@ export interface EpisodeData {
   number: number;
   /** Slug del episodio */
   slug: string;
+  /** URL del thumbnail del episodio */
+  thumbnail: string;
   /** Link del episodio */
   url: string;
 }

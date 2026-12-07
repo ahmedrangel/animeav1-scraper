@@ -1,5 +1,5 @@
 import { load } from "cheerio";
-import { AnimeStatuses, AnimeTypes, animeav1URL, callAnimeA1, getSvelteData } from "../helpers";
+import { AnimeStatuses, AnimeTypes, animeav1CDN, animeav1URL, callAnimeA1, getSvelteData } from "../helpers";
 import type { AnimeGenre, AnimeInfoData, AnimeStatus, AnimeType } from "../../types";
 
 /** * Obtiene la información de un anime por su slug
@@ -40,6 +40,7 @@ export const getAnimeInfo = async (
       .get(): [];
 
     const animeInfo: AnimeInfoData = {
+      id: media.id,
       title: media.title,
       slug: media.slug,
       alternative_titles: alternativeTitles,
@@ -68,6 +69,7 @@ export const getAnimeInfo = async (
           animeInfo.episodes.push({
             number: i,
             slug: slug + "-" + i,
+            thumbnail: `${animeav1CDN}/screenshots/${animeInfo.id}/${i}.jpg`,
             url: `${animeav1URL}/media/${slug}/${i}`
           });
         }
