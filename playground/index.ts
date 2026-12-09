@@ -11,9 +11,9 @@ const working = {
   getEpisode: (await getEpisode("one-piece", 1))?.title !== undefined,
   searchAnime: Boolean((await searchAnime({
     query: "isekai",
-    genres: ["Romance"],
-    statuses: ["En emisión"],
-    types: ["TV Anime", "OVA"],
+    genres: ["Romance", "Acción", "Comedia", "Shounen"],
+    statuses: ["En emisión", "Finalizado", "Próximamente"],
+    types: ["TV Anime", "OVA", "Película", "ONA", "Especial"],
     order: "Predeterminado",
     page: 2
   }))?.media?.length || 0 > 0),
