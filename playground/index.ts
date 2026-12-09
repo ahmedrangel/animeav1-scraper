@@ -3,20 +3,19 @@ import {
   getEpisode,
   getLatest,
   searchAnime,
-  searchAnimesByFilter,
   searchAnimesByURL
 } from "animeav1-scraper";
 
 const working = {
   getAnimeInfo: (await getAnimeInfo("one-piece"))?.title !== undefined,
   getEpisode: (await getEpisode("one-piece", 1))?.title !== undefined,
-  searchAnime: Boolean((await searchAnime("isekai", 2))?.media?.length || 0 > 0),
-  searchAnimesByFilter: Boolean((await searchAnimesByFilter({
+  searchAnime: Boolean((await searchAnime({
+    query: "isekai",
     genres: ["Romance"],
     statuses: ["En emisión"],
     types: ["TV Anime", "OVA"],
     order: "Predeterminado",
-    page: 1
+    page: 2
   }))?.media?.length || 0 > 0),
   searchAnimesByURL: Boolean((await searchAnimesByURL("https://animeav1.com/catalogo?search=isekai&page=2"))?.media?.length || 0 > 0),
   getLatest: Boolean((await getLatest())?.length || 0 > 0)

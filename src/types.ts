@@ -123,7 +123,9 @@ export interface ChapterData {
 }
 
 export interface FilterOptions {
-/** Lista de generos para la búsqueda */
+  /** Consulta de búsqueda */
+  query?: string;
+  /** Lista de generos para la búsqueda */
   genres?: AnimeGenre[];
   /** Lista de tipos para la búsqueda */
   types?: AnimeType[];

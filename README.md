@@ -45,23 +45,8 @@ const result = await getEpisode("one-piece", 1)
 ### searchAnime(params)
 |Params|Type|Required|Description|
 |-|-|:-:|-|
-|`query`|string|✅|La consulta de búsqueda|
-|`page`|number|❌|El número de página para la búsqueda
-
-```js
-import { searchAnime } from "animeav1-scraper";
-
-const result = await searchAnime("romance");
-```
-```js
-// Consultando la página número 2
-const result = await searchAnime("romance", 2);
-```
-
-### searchAnimesByFilter(params)
-|Params|Type|Required|Description|
-|-|-|:-:|-|
 |`options`|FilterOptions|❌|Opciones de filtro para la búsqueda|
+|`options.query`|string|❌|La consulta de búsqueda|
 |`options.genres`|AnimeGenre[]|❌|Géneros de anime|
 |`options.types`|AnimeType[]|❌|Categorías de anime|
 |`options.statuses`|AnimeStatus[]|❌|Estados de anime|
@@ -72,9 +57,10 @@ const result = await searchAnime("romance", 2);
 
 
 ```js
-import { searchAnimesByFilter } from "animeav1-scraper";
+import { searchAnime } from "animeav1-scraper";
 
-const result = await searchAnimesByFilter({
+const result = await searchAnime({
+  query: "naruto"
   genres: ["Acción", "Aventura", "Ciencia Ficción", "Comedia"],
   statuses: ["En emisión", "Finalizado", "Próximamente"],
   types: ["OVA", "ONA", "TV Anime", "Película", "Especial"],
