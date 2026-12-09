@@ -45,7 +45,7 @@ const result = await getEpisode("one-piece", 1)
 ### searchAnime(params)
 |Params|Type|Required|Description|
 |-|-|:-:|-|
-|`options`|FilterOptions|❌|Opciones de filtro para la búsqueda|
+|`options`|FilterOptions|✅|Opciones de filtro para la búsqueda|
 |`options.query`|string|❌|La consulta de búsqueda|
 |`options.genres`|AnimeGenre[]|❌|Géneros de anime|
 |`options.types`|AnimeType[]|❌|Categorías de anime|
