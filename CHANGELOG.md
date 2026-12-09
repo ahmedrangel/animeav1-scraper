@@ -1,6 +1,26 @@
 # Changelog
 
 
+## v0.5.0
+
+[compare changes](https://github.com/ahmedrangel/animeav1-scraper/compare/v0.4.3...v0.5.0)
+
+### 🚀 Enhancements
+
+- ⚠️  Unify anime search and filtering ([805f334](https://github.com/ahmedrangel/animeav1-scraper/commit/805f334))
+
+### 🏡 Chore
+
+- **playground:** Update search parameters ([037a108](https://github.com/ahmedrangel/animeav1-scraper/commit/037a108))
+
+#### ⚠️ Breaking Changes
+
+- ⚠️  Unify anime search and filtering ([805f334](https://github.com/ahmedrangel/animeav1-scraper/commit/805f334))
+
+### ❤️ Contributors
+
+- Ahmed Rangel ([@ahmedrangel](https://github.com/ahmedrangel))
+
 ## v0.4.3
 
 [compare changes](https://github.com/ahmedrangel/animeav1-scraper/compare/v0.4.2...v0.4.3)
