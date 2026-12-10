@@ -1,6 +1,31 @@
 # Changelog
 
 
+## v0.6.0
+
+[compare changes](https://github.com/ahmedrangel/animeav1-scraper/compare/v0.5.0...v0.6.0)
+
+### 🚀 Enhancements
+
+- Parse catalog results from Svelte data + add anime ID to search ([1b79b2d](https://github.com/ahmedrangel/animeav1-scraper/commit/1b79b2d))
+- **search:** Expose total results count ([261deab](https://github.com/ahmedrangel/animeav1-scraper/commit/261deab))
+
+### 💅 Refactors
+
+- ⚠️  Rename foundPages to totalPages ([8988add](https://github.com/ahmedrangel/animeav1-scraper/commit/8988add))
+
+### 📖 Documentation
+
+- **readme:** Mark search options as required ([2d84ca0](https://github.com/ahmedrangel/animeav1-scraper/commit/2d84ca0))
+
+#### ⚠️ Breaking Changes
+
+- ⚠️  Rename foundPages to totalPages ([8988add](https://github.com/ahmedrangel/animeav1-scraper/commit/8988add))
+
+### ❤️ Contributors
+
+- Ahmed Rangel ([@ahmedrangel](https://github.com/ahmedrangel))
+
 ## v0.5.0
 
 [compare changes](https://github.com/ahmedrangel/animeav1-scraper/compare/v0.4.3...v0.5.0)
