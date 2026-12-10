@@ -33,6 +33,8 @@ export interface SearchAnimeResults {
   hasNextPage: boolean;
   /** Número de páginas con resultados de la búsqueda realizada */
   foundPages: number;
+  /** Total de registros encontrados en la búsqueda */
+  totalResults: number;
   /** Los animés encontrados en la búsqueda */
   media: PartialAnimeData[];
 }

@@ -12,6 +12,7 @@ export const executeSearch = (searchData: string, currentURL: string): SearchAni
     previousPage: null,
     nextPage: null,
     foundPages: 0,
+    totalResults: 0,
     media: []
   };
 
@@ -26,7 +27,7 @@ export const executeSearch = (searchData: string, currentURL: string): SearchAni
     url: `${animeav1URL}/media/${item.slug}`
   }));
   if (mediaMap?.length) search.media.push(...mediaMap);
-  const { currentPage, totalPages } = pagination || {};
+  const { currentPage, totalPages, totalRecords } = pagination || {};
   search.foundPages = totalPages || 1;
   search.nextPage = currentPage && currentPage < (totalPages || 1) ? withQuery(currentURL, { page: (currentPage ? Number(currentPage) + 1 : 2) }) : null;
   search.previousPage = totalPages && currentPage && currentPage > 1 && totalPages >= currentPage ? withQuery(currentURL, { page: (currentPage ? Number(currentPage) - 1 : 1) }) : null;
@@ -36,5 +37,6 @@ export const executeSearch = (searchData: string, currentURL: string): SearchAni
   const inferredPage = isNextPage ? pageFromQuery - 1 : isPreviousPage ? pageFromQuery + 1 : null;
   search.currentPage = inferredPage || 1;
   search.hasNextPage = search.nextPage ? true : false;
+  search.totalResults = totalRecords || 0;
   return search;
 };
