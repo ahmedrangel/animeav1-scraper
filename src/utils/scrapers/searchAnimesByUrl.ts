@@ -1,5 +1,5 @@
-import { $fetch } from "ofetch";
 import type { SearchAnimeResults } from "../../types";
+import { callAnimeAV1 } from "../helpers";
 import { executeSearch } from "./executeSearch";
 
 /** * Realiza una búsqueda de animes por una URL específica
@@ -10,9 +10,9 @@ import { executeSearch } from "./executeSearch";
 export const searchAnimesByURL = async (url: string): Promise<SearchAnimeResults | null> => {
   if (!url || (typeof url) !== "string") throw new Error("URL no válido o no proporcionado");
   try {
-    const specificData = await $fetch<string>(url).catch(() => null);
+    const specificData = await callAnimeAV1(url);
     if (!specificData) return null;
-    return executeSearch(specificData);
+    return executeSearch(specificData, url);
   }
   catch {
     return null;

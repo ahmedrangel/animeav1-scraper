@@ -6,7 +6,9 @@ export type AnimeGenre = typeof AnimeGenres[number];
 export type FilterOrderType = typeof FilterOrderTypes[number];
 
 export interface PartialAnimeData {
-/** Título del animé */
+  /** ID interno del animé */
+  id: number;
+  /** Título del animé */
   title: string;
   /** URL de la carátula del animé */
   cover: string;
@@ -157,7 +159,7 @@ export interface EpisodeInfoData {
   downloads: EpisodeServersData[];
 }
 
-export interface SvelteMedia {
+export interface SvelteData {
   media: {
     id: number;
     categoryId: number;
@@ -199,6 +201,23 @@ export interface SvelteMedia {
   };
   embeds?: SvelteServersData;
   downloads?: SvelteServersData;
+  results?: SvelteCatalogData[];
+  pagination?: {
+    currentPage: number;
+    recordsPerPage: number;
+    totalPages: number;
+    totalRecords: number;
+  };
+}
+
+export interface SvelteCatalogData {
+  id: number;
+  title: string;
+  cover: string;
+  synopsis: string;
+  categoryId: number;
+  slug: string;
+  category: string;
 }
 
 interface SvelteServersData {

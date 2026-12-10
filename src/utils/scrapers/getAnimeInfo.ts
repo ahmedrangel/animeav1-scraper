@@ -16,7 +16,8 @@ export const getAnimeInfo = async (
     if (!html) return null;
 
     const $ = load(html);
-    const { media } = getSvelteData($)!;
+    const { media } = getSvelteData($) || {};
+    if (!media) return null;
 
     const info = $("main > article > div > div > header > div > span").map((_, el) => $(el).text()).get();
     const status = info[info.length - 1] as AnimeStatus;

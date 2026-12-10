@@ -32,7 +32,7 @@ export const searchAnime = async (options: FilterOptions): Promise<SearchAnimeRe
 
     const order = options?.order ? FilterOrderEnum[options.order as unknown as keyof typeof FilterOrderEnum] : "default";
 
-    const filterData = await callAnimeAV1("/catalogo", {
+    const filterData = await callAnimeAV1.raw("/catalogo", {
       query: {
         ...fixedQuery && { search: fixedQuery },
         ...genres && Array.isArray(genres) ? { genre: genres } : {},
@@ -44,9 +44,9 @@ export const searchAnime = async (options: FilterOptions): Promise<SearchAnimeRe
         ...options?.minYear ? { minYear: options.minYear } : {}
       }
     });
-    if (!filterData) return null;
+    if (!filterData?._data) return null;
 
-    return executeSearch(filterData);
+    return executeSearch(filterData?._data, filterData.url);
   }
   catch {
     return null;
