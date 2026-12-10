@@ -60,7 +60,7 @@ const result = await getEpisode("one-piece", 1)
 import { searchAnime } from "animeav1-scraper";
 
 const result = await searchAnime({
-  query: "naruto"
+  query: "naruto",
   genres: ["Acción", "Aventura", "Ciencia Ficción", "Comedia"],
   statuses: ["En emisión", "Finalizado", "Próximamente"],
   types: ["OVA", "ONA", "TV Anime", "Película", "Especial"],
