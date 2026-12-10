@@ -11,7 +11,7 @@ export const executeSearch = (searchData: string, currentURL: string): SearchAni
     hasNextPage: false,
     previousPage: null,
     nextPage: null,
-    foundPages: 0,
+    totalPages: 0,
     totalResults: 0,
     media: []
   };
@@ -28,7 +28,7 @@ export const executeSearch = (searchData: string, currentURL: string): SearchAni
   }));
   if (mediaMap?.length) search.media.push(...mediaMap);
   const { currentPage, totalPages, totalRecords } = pagination || {};
-  search.foundPages = totalPages || 1;
+  search.totalPages = totalPages || 1;
   search.nextPage = currentPage && currentPage < (totalPages || 1) ? withQuery(currentURL, { page: (currentPage ? Number(currentPage) + 1 : 2) }) : null;
   search.previousPage = totalPages && currentPage && currentPage > 1 && totalPages >= currentPage ? withQuery(currentURL, { page: (currentPage ? Number(currentPage) - 1 : 1) }) : null;
   const pageFromQuery = search.nextPage ? Number(getQuery(search.nextPage)?.page) : search.previousPage ? Number(getQuery(search.previousPage)?.page) : null;

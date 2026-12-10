@@ -32,7 +32,7 @@ export interface SearchAnimeResults {
   /** Indica si hay una página siguiente o no */
   hasNextPage: boolean;
   /** Número de páginas con resultados de la búsqueda realizada */
-  foundPages: number;
+  totalPages: number;
   /** Total de registros encontrados en la búsqueda */
   totalResults: number;
   /** Los animés encontrados en la búsqueda */
